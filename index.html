@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz</title>
+
+    <style>
+.logo{
+    position:absolute;
+    top: 10px;
+    left: 10px;
+}
+.logo img{
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+        body {
+            font-family: Arial;
+            background: #620048ef;
+            display: flex;
+            justify-content: center;
+            padding: 100px 10px 40px;
+        }
+
+        .container {
+            background: rgb(142, 7, 112);
+            width: 700px;
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .quiz {
+            width: 70%;
+        }
+
+        .info {
+            width: 30%;
+            text-align: center;
+        }
+
+        h2 {
+            color: rgb(225, 137, 222);
+        }
+
+        .answer {
+            display: block;
+            background: #830059;
+            padding: 12px;
+            margin: 12px 0;
+            cursor: pointer;
+            border-radius: 8px;
+            border: 1px solid #3a021d;
+        }
+
+        .answer:hover {
+            background: rgb(197, 32, 189);
+        }
+
+        .correct {
+            background: lightgreen !important;
+            border: 2px solid green;
+        }
+
+        .wrong {
+            background: lightcoral !important;
+            border: 2px solid red;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: rgb(164, 93, 162);
+            color: rgb(201, 32, 102);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .box {
+            border: 2px solid rgb(252, 108, 252);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* ACCOUNT OUTSIDE CONTAINER */
+
+        .account {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            z-index: 100;
+        }
+
+        .account-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            margin: 0;
+            background: #a56a92;
+            color: white;
+            border-radius: 25px;
+            font-size: 13px;
+        }
+
+        /* PROFILE IMAGE */
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .account-menu {
+            display: none;
+            position: absolute;
+            top: 45px;
+            right: 0;
+            width: 130px;
+            background: rgb(139, 6, 99);
+            border: 1px solid #b00078;
+            border-radius: 10px;
+            padding: 8px;
+            z-index: 100;
+        }
+
+        .account-menu p {
+            color: white;
+            padding: 9px;
+            margin: 3px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .account-menu p:hover {
+            background: #f5b9ed;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ACCOUNT -->
+ <div class="logo">
+ <img src="image.png" alt="logo"></div>
+
+<div class="account">
+
+    <button class="account-btn"
+        onclick="toggleAccount()">
+
+        <img src="WhatsApp Image 2026-12-22 at 4.11.10 PM.JPG" class="avatar">
+
+        Hajar ▼
+
+    </button>
+
+    <div class="account-menu" id="accountMenu">
+
+        <p onclick="accountAction('My Account')">
+            My Account
+        </p>
+
+        <p onclick="accountAction('Profile')">
+            Profile
+        </p>
+
+        <p onclick="accountAction('Settings')">
+            Settings
+        </p>
+
+        <p onclick="accountAction('Logout')">
+            Logout
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- QUIZ CONTAINER -->
+
+<div class="container">
+
+    <div class="quiz">
+
+        <h2>My Quiz</h2>
+
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <button id="next" onclick="nextQuestion()">
+            Next
+        </button>
+
+    </div>
+
+    <div class="info">
+
+        <div class="box">
+
+            <h2 id="number">Q: 1/4</h2>
+
+        </div>
+
+        <h3>Score:</h3>
+
+        <h2 id="score">0/4</h2>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ACCOUNT
+
+function toggleAccount() {
+
+    let menu = document.getElementById("accountMenu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    } else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+
+function accountAction(action) {
+
+    alert(action);
+
+    document.getElementById("accountMenu").style.display =
+        "none";
+
+}
+
+
+// QUESTIONS
+
+let questions = [
+
+    {
+        question: "What is HTML?",
+        answers: [
+            "Programming language",
+            "Markup language",
+            "Database",
+            "Browser"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "What is CSS?",
+        answers: [
+            "Style language",
+            "Database",
+            "Browser",
+            "Server"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "What is JavaScript?",
+        answers: [
+            "HTML",
+            "CSS",
+            "Programming language",
+            "Image"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "Which tag creates a paragraph?",
+        answers: [
+            "<h1>",
+            "<p>",
+            "<div>",
+            "<img>"
+        ],
+        correct: 1
+    }
+
+];
+
+
+let current = 0;
+let score = 0;
+let selected = null;
+let answered = false;
+
+
+function showQuestion() {
+
+    let q = questions[current];
+
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.question;
+
+    document.getElementById("number").textContent =
+        "Q: " + (current + 1) + "/" + questions.length;
+
+    document.getElementById("score").textContent =
+        score + "/" + questions.length;
+
+    let answersDiv = document.getElementById("answers");
+
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach(function(answer, index) {
+
+        let div = document.createElement("div");
+
+        div.className = "answer";
+
+        div.textContent = answer;
+
+        div.onclick = function() {
+            selectAnswer(index);
+        };
+
+        answersDiv.appendChild(div);
+
+    });
+
+    selected = null;
+
+    answered = false;
+
+}
+
+
+function selectAnswer(index) {
+
+    if (answered) {
+        return;
+    }
+
+    selected = index;
+
+    answered = true;
+
+    let answers = document.querySelectorAll(".answer");
+
+    answers.forEach(function(a, i) {
+
+        if (i === questions[current].correct) {
+
+            a.classList.add("correct");
+
+        }
+
+        if (i === selected &&
+            selected !== questions[current].correct) {
+
+            a.classList.add("wrong");
+
+        }
+
+    });
+
+    if (selected === questions[current].correct) {
+
+        score++;
+
+    }
+
+    document.getElementById("score").textContent =
+        score + "/" + questions.length;
+
+}
+
+
+function nextQuestion() {
+
+    if (!answered) {
+
+        alert("Choose an answer!");
+
+        return;
+
+    }
+
+    current++;
+
+    if (current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        document.querySelector(".quiz").innerHTML =
+
+            "<h2>Quiz Finished!</h2>" +
+            "<h3>Your Score: " + score + "/" +
+            questions.length + "</h3>" +
+            '<button onclick="location.reload()">Restart</button>';
+
+        document.getElementById("number").textContent =
+            "Finished";
+
+    }
+
+}
+
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
